@@ -21,16 +21,16 @@
     "@commitlint/config-conventional": "^21.0.2",
     "@secretlint/secretlint-rule-preset-recommend": "^13.1.0",
     "gray-matter": "^4.0.3",
-    "lefthook": "^2.2.2",
-    "markdownlint-cli2": "^0.24.0",
-    "prettier": "^3.9.10",
+    "lefthook": "^2.2.4",
+    "markdownlint-cli2": "^0.24.2",
+    "prettier": "^3.10.1",
     "secretlint": "^13.1.0",
     "textlint": "^15.8.0",
     "textlint-filter-rule-comments": "^1.3.0",
-    "textlint-rule-preset-ja-spacing": "^3.0.4",
-    "textlint-rule-preset-ja-technical-writing": "^12.0.2",
+    "textlint-rule-preset-ja-spacing": "^3.1.0",
+    "textlint-rule-preset-ja-technical-writing": "^12.1.0",
     "twitter-api-v2": "^1.31.0",
-    "zenn-cli": "^0.5.10"
+    "zenn-cli": "^0.5.17"
   },
   "overrides": {
     "markdownlint-cli2": {
