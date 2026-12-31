@@ -26,24 +26,28 @@ Zenn（https://zenn.dev）で公開する技術記事を管理するリポジト
 
 ### skills（ユーザーが呼び出すコマンド）
 
-| スキル               | 説明                   | ファイル                                                    |
-| -------------------- | ---------------------- | ----------------------------------------------------------- |
-| `/check-controversy` | 炎上リスクチェック     | [check-controversy.md](.claude/skills/check-controversy.md) |
-| `/review-article`    | 記事品質レビュー       | [review-article.md](.claude/skills/review-article.md)       |
-| `/proofread`         | 校正チェック           | [proofread.md](.claude/skills/proofread.md)                 |
-| `/publish`           | 公開（品質チェック後） | [publish.md](.claude/skills/publish.md)                     |
-| `/new-article`       | 新規記事作成           | [new-article.md](.claude/skills/new-article.md)             |
-| `/preview`           | プレビュー起動         | [preview.md](.claude/skills/preview.md)                     |
+| スキル                         | 説明                       | ファイル                                                    |
+| ------------------------------ | -------------------------- | ----------------------------------------------------------- |
+| `/check-controversy`           | 炎上リスクチェック         | [check-controversy.md](.claude/skills/check-controversy.md) |
+| `/review-article`              | 記事品質レビュー           | [review-article.md](.claude/skills/review-article.md)       |
+| `/proofread`                   | 校正チェック               | [proofread.md](.claude/skills/proofread.md)                 |
+| `/publish`                     | 公開（品質チェック後）     | [publish.md](.claude/skills/publish.md)                     |
+| `/new-article`                 | 新規記事作成               | [new-article.md](.claude/skills/new-article.md)             |
+| `/preview`                     | プレビュー起動             | [preview.md](.claude/skills/preview.md)                     |
+| `/ask-codex`                   | Codex CLIへのタスク依頼    | `.claude/skills/ask-codex/SKILL.md`                         |
+| `/article-edit-quality-review` | 記事修正前後の全文レビュー | `.claude/skills/article-edit-quality-review/SKILL.md`       |
 
 ### rules（自動適用されるルール）
 
-| ルール               | 説明                                         | ファイル                                                                   |
-| -------------------- | -------------------------------------------- | -------------------------------------------------------------------------- |
-| 記事作成ワークフロー | 記事作成完了時の必須チェック                 | [article-creation-workflow.md](.claude/rules/article-creation-workflow.md) |
-| 品質ガイドライン     | Zenn記事の品質基準                           | [zenn-quality-guidelines.md](.claude/rules/zenn-quality-guidelines.md)     |
-| 公開前チェックリスト | 公開前の確認項目                             | [pre-publish-checklist.md](.claude/rules/pre-publish-checklist.md)         |
-| 予約公開ルール       | 予約公開の日時決定ロジック                   | [scheduled-publishing.md](.claude/rules/scheduled-publishing.md)           |
-| トピックガイドライン | 記事のテーマと切り口を選ぶためのガイドライン | [topic-guidelines.md](.claude/rules/topic-guidelines.md)                   |
+| ルール                   | 説明                                         | ファイル                                                                   |
+| ------------------------ | -------------------------------------------- | -------------------------------------------------------------------------- |
+| 記事作成ワークフロー     | 記事作成完了時の必須チェック                 | [article-creation-workflow.md](.claude/rules/article-creation-workflow.md) |
+| 品質ガイドライン         | Zenn記事の品質基準                           | [zenn-quality-guidelines.md](.claude/rules/zenn-quality-guidelines.md)     |
+| 公開前チェックリスト     | 公開前の確認項目                             | [pre-publish-checklist.md](.claude/rules/pre-publish-checklist.md)         |
+| 予約公開ルール           | 予約公開の日時決定ロジック                   | [scheduled-publishing.md](.claude/rules/scheduled-publishing.md)           |
+| トピックガイドライン     | 記事のテーマと切り口を選ぶためのガイドライン | [topic-guidelines.md](.claude/rules/topic-guidelines.md)                   |
+| 表記・装飾のルール       | 太字や見出し、スペースの使い方               | `.claude/rules/anti-ai-writing-format.md`                                  |
+| Planレビューワークフロー | 実装前の計画レビューと指摘の採否             | `.claude/rules/plan-review-workflow.md`                                    |
 
 ### 仕組みの概要
 

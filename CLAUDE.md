@@ -180,19 +180,18 @@ typescript, python, testing, agile, scrum
 
 ### コードブロック
 
-`````markdown
-````typescript:ファイル名.ts
+コードブロックはバッククォート3つで開き、同じ数で閉じる。次の例では、ファイル名の指定とdiffハイライトの使い方を示す。
+
+````markdown
+```typescript:ファイル名.ts
 // ファイル名付きコードブロック
 const example = "hello";
-```　← バッククォート3つで閉じる
+```
 
 ```diff typescript
 - const old = "before";
 + const new = "after";
-```　← diffハイライト
-````
-`````
-
+```
 ````
 
 ### 数式（KaTeX）
@@ -262,9 +261,12 @@ npx zenn-cli preview
 
 ### 4. 公開
 
-1. `published: true` に変更
-2. コミット＆プッシュ
-3. Zennが自動デプロイ（GitHub連携済みの場合）
+1. 公開前チェックを完了する。
+2. X・Qiitaへの投稿希望と公開方法を確認し、予約公開を提案する。
+3. 予約公開の場合は、公開日時についてユーザーから明示的な「yes」を得る。
+4. `published: true` に変更する。予約公開の場合は `published_at` も設定する。
+5. コミット＆プッシュ
+6. Zennが自動デプロイ（GitHub連携済みの場合）
 
 ## 記事の品質チェックリスト
 
@@ -304,11 +306,11 @@ npx zenn-cli preview
 
 ### フォーマット面（AIっぽさ排除）
 
-- [ ] 太字を多用していない（原則不使用）
+- [ ] 表のヘッダー行と、どうしても必要な強調（記事全体で1〜2箇所）以外に太字を使っていない
 - [ ] 見出しに絵文字・コロンがない
 - [ ] 箇条書きが過剰でない（文章で書けないか検討）
 - [ ] 表が過剰でない
-- [ ] バッククォートの前後にスペースがある
+- [ ] バッククォートの前後にスペースがある（句読点の直後に置く場合は前のスペースのみ不要）
 - [ ] 英単語の前後に不要なスペースがない
 
 詳細は `.claude/rules/anti-ai-writing-format.md` を参照。
@@ -356,6 +358,10 @@ npx zenn-cli --version
 
 - `/new-article` - 新しい記事を作成（テーマ選定からFront Matter設定まで）
 - `/article-edit-quality-review` - 記事修正時に読者体験・冗長さ・主旨・誤解リスクを全体確認
+- `/check-controversy` - 炎上リスクを確認
+- `/review-article` - 記事の品質をレビュー
+- `/ask-codex` - Codex CLIにレビューなどのタスクを依頼
+- `/proofread` - 誤字脱字・表記ゆれ・文法・句読点を確認
 - `/preview` - プレビューサーバーを起動
 - `/publish` - 記事を公開（品質チェック後にpublished: trueに変更）
 
@@ -386,4 +392,3 @@ npx zenn-cli --version
 - Zenn利用規約（https://zenn.dev/terms）を遵守
 - 宣伝目的のみの記事は避ける
 - 技術的に価値のある内容を心がける
-````
