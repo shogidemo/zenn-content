@@ -11,7 +11,7 @@ published: false
 ## はじめに
 
 :::message
-対象期間: YYYY年MM月〜MM月 / チーム: N人 / 開発対象: Webアプリ
+対象期間: YYYY年MM月〜YYYY年MM月 / チーム: N人 / 開発対象: Webアプリ
 :::
 
 ## 背景・目的

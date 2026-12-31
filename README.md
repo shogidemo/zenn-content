@@ -37,13 +37,13 @@ Zenn（https://zenn.dev）で公開する技術記事を管理するリポジト
 
 ### rules（自動適用されるルール）
 
-| ルール               | 説明                         | ファイル                                                                   |
-| -------------------- | ---------------------------- | -------------------------------------------------------------------------- |
-| 記事作成ワークフロー | 記事作成完了時の必須チェック | [article-creation-workflow.md](.claude/rules/article-creation-workflow.md) |
-| 品質ガイドライン     | Zenn記事の品質基準           | [zenn-quality-guidelines.md](.claude/rules/zenn-quality-guidelines.md)     |
-| 公開前チェックリスト | 公開前の確認項目             | [pre-publish-checklist.md](.claude/rules/pre-publish-checklist.md)         |
-| 予約公開ルール       | 予約公開の日時決定ロジック   | [scheduled-publishing.md](.claude/rules/scheduled-publishing.md)           |
-| トピックガイドライン | topics選定のガイドライン     | [topic-guidelines.md](.claude/rules/topic-guidelines.md)                   |
+| ルール               | 説明                                         | ファイル                                                                   |
+| -------------------- | -------------------------------------------- | -------------------------------------------------------------------------- |
+| 記事作成ワークフロー | 記事作成完了時の必須チェック                 | [article-creation-workflow.md](.claude/rules/article-creation-workflow.md) |
+| 品質ガイドライン     | Zenn記事の品質基準                           | [zenn-quality-guidelines.md](.claude/rules/zenn-quality-guidelines.md)     |
+| 公開前チェックリスト | 公開前の確認項目                             | [pre-publish-checklist.md](.claude/rules/pre-publish-checklist.md)         |
+| 予約公開ルール       | 予約公開の日時決定ロジック                   | [scheduled-publishing.md](.claude/rules/scheduled-publishing.md)           |
+| トピックガイドライン | 記事のテーマと切り口を選ぶためのガイドライン | [topic-guidelines.md](.claude/rules/topic-guidelines.md)                   |
 
 ### 仕組みの概要
 

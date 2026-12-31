@@ -25,6 +25,8 @@ npx zenn-cli preview --port <ポート番号>
 
 ### 2. 確認URLを案内
 
+起動したサーバーのURLを案内する。以下はデフォルトポートを使った場合の例。
+
 ```
 http://localhost:8000
 ```
