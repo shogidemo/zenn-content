@@ -123,6 +123,8 @@ skillを使うと、データ取得と処理のロジックを**外部スクリ�
 
 :::details SKILL.mdの例
 
+定義例には期間を指定する `--from` と `--to` も含めています。ただし、この記事に掲載するPythonスクリプトで使える引数は `--project` だけです。
+
 ````markdown:SKILL.md
 ---
 name: backlog-stats
@@ -150,7 +152,7 @@ Backlog APIを使って課題データを取得し、集計結果を出力しま
 
 ```bash
 python .claude/skills/backlog-stats/fetch_issues.py --project PROJECT_KEY
-````
+```
 
 ### 出力
 
@@ -169,12 +171,14 @@ python .claude/skills/backlog-stats/fetch_issues.py --project PROJECT_KEY
 - 大量のデータを取得する場合、詳細は外部ファイルに出力される
 - コンテキストにはサマリーのみが含まれる
 
-````text
+````
+
 :::
 
 ### 3. データ取得スクリプト
 
 :::details fetch_issues.pyの例
+
 ```python:.claude/skills/backlog-stats/fetch_issues.py
 #!/usr/bin/env python3
 """Backlogから課題を取得し、サマリーを出力するスキル用スクリプト"""
@@ -281,7 +285,7 @@ def main():
 
 if __name__ == "__main__":
     main()
-````
+```
 
 :::
 
@@ -307,6 +311,8 @@ By Quarter:
 詳細データは backlog-stats-output.json に保存されています。
 特定の課題について詳しく見たい場合はお知らせください。
 ```
+
+※四半期別の件数は、完了状態の課題を最終更新日で集計しています。
 
 コンテキストに含まれるのはサマリーだけ。1,247件の詳細データはファイルに出力され、必要なときだけ参照できます。
 

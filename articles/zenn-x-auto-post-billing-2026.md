@@ -25,7 +25,7 @@ qiita_id: 4828f72d5d26c6167624
 ## TL;DR
 
 - Zenn記事の公開に合わせてXに自動投稿するGitHub Actionsを作成
-- **予約公開（`published_at`）にも対応**：公開時刻を過ぎたら自動でX投稿
+- **予約公開（`published_at`）にも対応**：公開時刻以降、最初の定期実行でXに自動投稿
 - Node.js + twitter-api-v2でシンプルに実装
 
 ## はじめに
@@ -40,7 +40,7 @@ https://zenn.dev/kannna5296/articles/2025-06-19-auto-x-post-action
 
 https://zenn.dev/beachone1155/articles/20251001-x-automation
 
-この記事では、**Zennの予約公開（`published_at`）に対応した実装**を紹介します。予約公開記事が公開時刻を迎えたタイミングで、自動的にXにも投稿されます。
+この記事では、**Zennの予約公開（`published_at`）に対応した実装**を紹介します。予約公開記事は、公開時刻以降の最初の定期実行で自動的にXにも投稿されます。
 
 :::message
 **動作確認環境**
@@ -75,10 +75,10 @@ Zennの予約公開では `published: true` と `published_at` の両方が必�
 
 ### 2種類のWorkflow
 
-| Workflow                   | トリガー | 用途                         |
-| -------------------------- | -------- | ---------------------------- |
-| `share-to-x.yml`           | push時   | 即時公開記事をXに投稿        |
-| `share-scheduled-to-x.yml` | 30分ごと | 予約公開記事を公開時刻に投稿 |
+| Workflow                   | トリガー | 用途                                             |
+| -------------------------- | -------- | ------------------------------------------------ |
+| `share-to-x.yml`           | push時   | 即時公開記事をXに投稿                            |
+| `share-scheduled-to-x.yml` | 30分ごと | 予約公開記事を公開時刻以降の最初の定期実行で投稿 |
 
 :::message
 予約公開用Workflowは30分間隔で実行されるため、X投稿は公開時刻から**最大30分程度遅れる**ことがあります。より短い間隔にしたい場合はcronの設定を変更してください。
@@ -170,7 +170,7 @@ x_post: |
 
 ## Workflow 1: 即時公開用
 
-記事を `published: true` にしてpushしたタイミングでXに投稿します。
+`published_at` を設定していない記事を `published: true` にしてmainブランチにpushすると、Xに投稿します。このWorkflowでは、直前のコミットとの差分から新規公開の記事だけを検出します。
 
 :::details share-to-x.yml（クリックで展開）
 
@@ -325,7 +325,7 @@ jobs:
 
 ## Workflow 2: 予約公開用
 
-30分ごとに実行し、公開時刻を過ぎた記事を検出してXに投稿します。
+30分ごとに実行し、公開時刻を迎えた記事を検出してXに投稿します。
 
 :::details share-scheduled-to-x.yml（クリックで展開）
 
@@ -486,13 +486,15 @@ jobs:
 ### 予約公開のポイント
 
 - `published_at` をパースしてJST→UTC変換
-- 投稿後に**`x_shared: true` をFront Matterに追加**して重複投稿を防止
-- 変更を自動コミット＆プッシュ
+- 投稿後に**`x_shared: true` をFront Matterに追加**
+- 変更を自動でコミット・プッシュし、投稿済みの記録をリポジトリに反映して重複投稿を防止
 - X投稿が失敗した記事には `x_shared` を追加しない（次回実行時に再試行される）
 - 複数記事がある場合、一部が失敗しても成功した記事は処理される
 
 :::message alert
-このWorkflowはリポジトリへの書き込みが必要です。`git push` が失敗する場合は以下を確認してください：
+このWorkflowはリポジトリへの書き込みが必要です。Xへの投稿後にコミットや `git push` が失敗すると、次回の実行時に同じ記事が再投稿される可能性があります。
+
+`git push` が失敗する場合は以下を確認してください：
 
 - **権限不足**: Workflow内で `permissions: contents: write` を追加するか、リポジトリ設定でWorkflowの権限を変更
 - **ブランチ保護**: mainブランチが保護されている場合、GitHub Actionsからのpushが拒否されることがある。保護ルールで「Allow GitHub Actions to create and approve pull requests」を有効にするか、PATを使用する
@@ -555,9 +557,9 @@ x_shared: true # 自動追加される
 
 ## まとめ
 
-- **即時公開**：`published: true` にしてpush → 自動でXに投稿
-- **予約公開**：`published_at` を設定 → 公開時刻に自動でXに投稿
-- 重複投稿は `x_shared: true` で防止
+- **即時公開**：`published_at` 未設定の記事を `published: true` にしてmainブランチにpush → 新規公開の記事だけを自動でXに投稿
+- **予約公開**：`published_at` を設定 → 公開時刻以降、最初の定期実行（30分ごと）で自動的にXに投稿
+- 予約公開では `x_shared: true` をリポジトリに反映して重複投稿を防止
 
 実装はシンプルですが、Zennの予約公開と連携できるので便利に使っています。
 

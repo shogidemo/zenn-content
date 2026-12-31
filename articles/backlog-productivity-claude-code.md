@@ -178,6 +178,8 @@ if __name__ == "__main__":
 
 ### 3. 実行結果
 
+今回は、完了状態の課題を最終更新日で集計しています。完了後にコメントが追加されると、実際に完了した四半期とは別の四半期に計上されることがあります。
+
 スクリプトを実行すると、以下のようなCSVが出力されました。
 
 ```csv
@@ -207,6 +209,8 @@ def aggregate_by_assignee(issues: list) -> dict:
     return assignees
 ```
 
+関数の呼び出しとCSVへの書き出し処理は省略しています。
+
 実行結果の例：
 
 ```csv
@@ -233,6 +237,8 @@ def aggregate_by_issue_type(issues: list) -> dict:
 
     return types
 ```
+
+関数の呼び出しとCSVへの書き出し処理は省略しています。
 
 実行結果の例：
 
