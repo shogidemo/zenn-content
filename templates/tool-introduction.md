@@ -11,7 +11,7 @@ published: false
 ## はじめに
 
 :::message
-YYYY年MM月時点 / ツール vX.X.X / 前提: 必要な実行環境とバージョン（例: Node.js vXX）
+YYYY年MM月時点 / ツール vX.X.X / 前提: Node.js vXX
 :::
 
 ## 〇〇とは
