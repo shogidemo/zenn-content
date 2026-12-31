@@ -78,7 +78,7 @@ Zennの予約公開では `published: true` と `published_at` の両方が必�
 | Workflow                   | トリガー | 用途                                             |
 | -------------------------- | -------- | ------------------------------------------------ |
 | `share-to-x.yml`           | push時   | 即時公開記事をXに投稿                            |
-| `share-scheduled-to-x.yml` | 30分ごと | 公開時刻を迎えた予約公開記事を次の定期実行で投稿 |
+| `share-scheduled-to-x.yml` | 30分ごと | 予約公開記事を公開時刻以降の最初の定期実行で投稿 |
 
 :::message
 予約公開用Workflowは30分間隔で実行されるため、X投稿は公開時刻から**最大30分程度遅れる**ことがあります。より短い間隔にしたい場合はcronの設定を変更してください。
@@ -170,7 +170,7 @@ x_post: |
 
 ## Workflow 1: 即時公開用
 
-`published_at` を設定していない記事を `published: true` にしてmainブランチにpushすると、Xに投稿します。掲載した処理では、直前のコミットとの差分から新規公開の記事だけを検出します。
+`published_at` を設定していない記事を `published: true` にしてmainブランチにpushすると、Xに投稿します。このWorkflowでは、直前のコミットとの差分から新規公開の記事だけを検出します。
 
 :::details share-to-x.yml（クリックで展開）
 
@@ -557,7 +557,7 @@ x_shared: true # 自動追加される
 
 ## まとめ
 
-- **即時公開**：`published_at` 未設定の記事を `published: true` にしてmainブランチにpush → 直前のコミットとの差分から新規公開の記事だけをXに投稿
+- **即時公開**：`published_at` 未設定の記事を `published: true` にしてmainブランチにpush → 新規公開の記事だけを自動でXに投稿
 - **予約公開**：`published_at` を設定 → 公開時刻以降、最初の定期実行（30分ごと）で自動的にXに投稿
 - 予約公開では `x_shared: true` をリポジトリに反映して重複投稿を防止
 
