@@ -207,7 +207,7 @@ def aggregate_by_assignee(issues: list) -> dict:
     return assignees
 ```
 
-実行結果の例：
+集計結果をCSVに書き出した例です。
 
 ```csv
 Assignee,Count
@@ -234,7 +234,7 @@ def aggregate_by_issue_type(issues: list) -> dict:
     return types
 ```
 
-実行結果の例：
+集計結果をCSVに書き出した例です。
 
 ```csv
 IssueType,Count
