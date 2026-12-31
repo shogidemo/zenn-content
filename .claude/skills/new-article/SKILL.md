@@ -30,7 +30,7 @@ description: 新しいZenn記事を作成するスキル。「記事を書きた
 npx zenn-cli new:article --slug <slug>
 ```
 
-- slugは内容を表す英語のケバブケース
+- slug（記事URLの一部となる識別子）は、記事の内容を表す12〜50文字の英語のケバブケースにする。単語はハイフンでつなぐ。
 - 例: `introducing-claude-code-to-team`
 
 ### 4. Front Matterを設定
